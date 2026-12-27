@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "relaylens",
+  "front_man": "review_guide",
+  "available": false,
+  "reason": "Static site. Read capabilities use the action bridge."
+}

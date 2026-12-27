@@ -1,0 +1,9 @@
+{
+  "model": "Qwen3-0.6B · llama.cpp",
+  "question": "Use inspect_quote for QL-401. Briefly report the decision and both receiver IDs.",
+  "answer": "The decision is HOLD — Receiver ID requires RCV-2048, offered RCV-2084. A matching price cannot approve a new destination.",
+  "tools": [
+    "website_inspect_quote"
+  ],
+  "calls": 2
+}

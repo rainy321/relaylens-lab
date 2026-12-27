@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "relaylens",
+      "front_man": "review_guide",
+      "aliases": [
+        "relaylens",
+        "review_guide"
+      ],
+      "url": "relaylens"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

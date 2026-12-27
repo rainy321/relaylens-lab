@@ -1,0 +1,8 @@
+.env*
+*.key
+*.pem
+*.sqlite
+node_modules/
+private/
+.user/
+*.log

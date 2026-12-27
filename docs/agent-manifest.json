@@ -1,0 +1,83 @@
+{
+  "brand": "RelayLens",
+  "networks": [
+    {
+      "name": "relaylens",
+      "front_man": "review_guide",
+      "hocon": "./relaylens.network.json",
+      "description": "Compare optical filter quotes with a lab’s approved request. Check the receiver, optical fit, delivered price and lead time.",
+      "tags": [
+        "optics",
+        "procurement",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Why is QL-401 on hold if the total is below budget?",
+        "Which quotes meet every requirement? Show the delivered costs.",
+        "Check the wavelength and bandwidth for QL-402. What should I ask the supplier to change?",
+        "Compare the costs and lead times of QL-403 and QL-404.",
+        "Inspect the active quote. If it matches, ask me before recording this review in the local log."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No outbound peer calls. Other sites can access five public fixture readers through the read-only bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "relaylens",
+    "front_man": "review_guide",
+    "available": false,
+    "reason": "Static site. Read capabilities use the action bridge."
+  },
+  "theme": {
+    "primary": "#1949ba"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "relaylens",
+        "front_man": "review_guide",
+        "aliases": [
+          "relaylens",
+          "review_guide"
+        ],
+        "url": "relaylens"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_quotes",
+      "inspect_quote",
+      "check_receiver",
+      "check_optics",
+      "price_delivery",
+      "record_review"
+    ]
+  }
+}

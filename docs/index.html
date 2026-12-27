@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Review optical component quotes against an approved purchase request. Inspect receiver changes, spectral fit, cost and delivery. Try a three-agent open web network in the browser."
+    />
+    <title>RelayLens · Optical quote review</title>
+    <link rel="icon" href="./logo.svg" />
+    <link rel="stylesheet" href="./desk.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="sitehead">
+      <div class="wrap headin">
+        <a class="brand" href="#workbench"
+          ><img alt="" src="./logo.svg" width="39" height="39" />RelayLens</a
+        >
+        <nav aria-label="Workspace">
+          <a href="#workbench" data-nav="workbench">Review desk</a
+          ><a href="#assistant" data-nav="assistant">Ask agents</a
+          ><a href="#history" data-nav="history">Records <span id="nav-count">0</span></a>
+        </nav>
+        <a class="network" href="./agent-manifest.json" target="_blank" rel="noopener"
+          >Agent manifest <svg class="ico" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg
+        ></a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="workbench" class="block">
+        <div class="pagehead">
+          <div>
+            <div class="overline"><i></i> Fluorescence lab <b>/</b> PO-048</div>
+            <h1>Review a supplier quote</h1>
+            <p>
+              Eight emission filters for the green channel. Compare every handoff with the approved request.
+            </p>
+          </div>
+          <button class="btn secondary" id="policy">
+            View request
+            <svg class="ico" viewBox="0 0 20 20"><path d="M4 3h12v14H4z M7 7h6M7 10h6m-6 3h4" /></svg>
+          </button>
+        </div>
+        <div class="layout">
+          <aside>
+            <section class="surface queue">
+              <div class="queuehead">
+                <h2>Incoming quotes</h2>
+                <span>4</span>
+              </div>
+              <div id="queue" aria-label="Choose a quote"></div>
+            </section>
+            <div class="tipCard">
+              <div class="labmark">
+                <svg class="ico" viewBox="0 0 20 20">
+                  <path d="m7 2 0 6-5 8q-.4 2 2 2h12q2.4 0 2-2l-5-8V2M5 2h10M5 12h10" />
+                </svg>
+                Sandbox
+              </div>
+              <p>
+                Change the receiver, a filter specification or the price. Checks run locally. No order or
+                payment can leave this desk.
+              </p>
+              <a href="#assistant">Explore the agent network ↓</a>
+            </div>
+          </aside>
+          <section id="detail" class="surface detail" aria-label="Quote review">
+            <div class="sectiontop">
+              <div class="identity">
+                <span id="quote-number"></span><span id="revision">Revision 1</span>
+              </div>
+              <span class="badge" id="verdict"></span>
+            </div>
+            <div class="product">
+              <svg
+                class="optic"
+                viewBox="0 0 104 96"
+                role="img"
+                aria-label="Illustration of a coated bandpass filter"
+              >
+                <defs>
+                  <linearGradient id="edge">
+                    <stop stop-color="#202f4b" />
+                    <stop offset=".2" stop-color="#8b9db3" />
+                    <stop offset=".37" stop-color="#384e6b" />
+                    <stop offset=".8" stop-color="#213850" />
+                    <stop offset="1" stop-color="#8d9db2" />
+                  </linearGradient>
+                  <linearGradient id="lens" x1=".18" y1="0" x2=".84" y2=".96">
+                    <stop stop-color="#bcfce3" />
+                    <stop offset=".32" stop-color="#67d8e5" />
+                    <stop offset=".7" stop-color="#3889be" />
+                    <stop offset="1" stop-color="#514a9e" />
+                  </linearGradient>
+                </defs>
+                <g transform="rotate(-24 52 49)">
+                  <path d="M10 43v12a42 28 0 0 0 84 0V43Z" fill="url(#edge)" />
+                  <ellipse cx="52" cy="43" rx="42" ry="28" fill="#aabbd1" stroke="#445c7a" />
+                  <ellipse
+                    cx="52"
+                    cy="43"
+                    rx="38"
+                    ry="25"
+                    stroke="#233a56"
+                    stroke-width="3"
+                    fill="url(#lens)"
+                  />
+                  <path d="M22 47Q36 21 82 31Q55 12 27 30Q18 38 22 47Z" fill="#fff" opacity=".42" />
+                  <ellipse cx="52" cy="43" rx="35" ry="22" stroke="#fff" fill="none" opacity=".35" />
+                </g>
+              </svg>
+              <div class="itemTitle">
+                <h2>Green emission filter</h2>
+                <p>Northline Optical <span>·</span> <span id="sku"></span></p>
+              </div>
+              <div class="total"><span id="cost"></span><small id="lineprice"></small></div>
+            </div>
+            <div class="summary" id="summary" role="status">
+              <div id="sigil"></div>
+              <div>
+                <b id="reason"></b>
+                <p id="reasonNote"></p>
+              </div>
+            </div>
+            <div class="evidence">
+              <div class="checklist">
+                <div class="lineHeading">
+                  <h3>Mandate checks</h3>
+                  <span id="passed"></span>
+                </div>
+                <table aria-label="Compare requirements and offer">
+                  <thead>
+                    <tr>
+                      <th>Check</th>
+                      <th>Approved</th>
+                      <th>Offered</th>
+                      <th><span class="sr">Result</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="checks"></tbody>
+                </table>
+              </div>
+              <div class="chartbox">
+                <div class="lineHeading">
+                  <h3>Filter profile</h3>
+                  <span>nm</span>
+                </div>
+                <div class="legend">
+                  <span><b class="dash"></b>Target</span><span><b></b>Offer</span>
+                </div>
+                <svg id="plot" viewBox="0 0 290 192" role="img"></svg>
+                <div class="smallstats">
+                  <div><small>Center shift</small><b id="shift"></b></div>
+                  <div><small>Budget left</small><b id="budget"></b></div>
+                </div>
+                <p class="fine">
+                  Illustrative curves use the quoted values. Verify the actual transmission report
+                  separately.
+                </p>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="linkbtn" id="restore" disabled>Reset quote</button>
+              <div class="buttons">
+                <button class="btn secondary" id="edit">Edit offer</button
+                ><button class="btn primary" id="record">Record review</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="assistant" class="block assistant" aria-labelledby="assistant-heading">
+        <div class="overline"><i></i> Open Agentic Web <b>/</b> In your browser</div>
+        <div class="pagehead">
+          <div>
+            <h2 id="assistant-heading">Ask the review team</h2>
+            <p>One guide coordinates two specialists. They use the same checks as the review desk.</p>
+          </div>
+          <a href="./relaylens.network.json" target="_blank" rel="noopener" class="btn secondary"
+            >Network JSON ↗</a
+          >
+        </div>
+        <div class="networkmap">
+          <article>
+            <span>01</span>
+            <h3>Review guide</h3>
+            <p>Reads each revision and explains holds. Recording requires your confirmation.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Optical reviewer</h3>
+            <p>Compares the passband, filter diameter and peak transmission.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Terms reviewer</h3>
+            <p>Checks receiver IDs, recomputes freight and flags late shipments.</p>
+          </article>
+        </div>
+        <div class="surface tools">
+          <div class="inputs">
+            <div>
+              <h3>Try a tool directly</h3>
+              <p>Works without a provider key. This is the exact structured output an agent receives.</p>
+            </div>
+            <div id="tool-buttons" class="buttons">
+              <button class="btn secondary" data-tool="check_receiver">Receiver</button
+              ><button class="btn secondary" data-tool="check_optics">Optics</button
+              ><button class="btn secondary" data-tool="price_delivery">Terms</button>
+            </div>
+          </div>
+          <div id="tool-answer" hidden>
+            <div class="lineHeading">
+              <code id="tool-title"></code><button id="hidetool" class="linkbtn">Close</button>
+            </div>
+            <pre id="tool-output"></pre>
+          </div>
+        </div>
+        <div class="surface console">
+          <div class="lineHeading">
+            <h3>Agent console</h3>
+            <span id="assistant-status" role="status">Starting the browser runtime…</span>
+          </div>
+          <p class="disclosure">
+            Chat is optional. The provider you select receives your messages and the quote values used in
+            replies. Provider charges may apply. Use demo values only. Saved provider setups last for this
+            tab. Never paste a key into chat.
+          </p>
+          <div id="finding" class="finding" aria-live="polite"></div>
+          <details id="sample-turn" hidden>
+            <summary>See a recorded agent run without a key</summary>
+            <div class="mini">
+              <small>Recorded with Qwen3-0.6B and the reference runtime · Original example QL-401</small>
+              <p id="sample-question"></p>
+              <code id="sample-steps"></code>
+              <p id="sample-answer"></p>
+              <p>
+                In an earlier trial, this model described a changed receiver as a match. RelayLens always
+                validates a new record against the rule result and your explicit confirmation.
+              </p>
+            </div>
+          </details>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </section>
+      <section id="history" class="block">
+        <div class="overline"><i></i> Local decisions <b>/</b> This page only</div>
+        <div class="pagehead">
+          <div>
+            <h2>Review records</h2>
+            <p>Each entry preserves the exact offer you confirmed. Reloading clears this log.</p>
+          </div>
+          <button id="download" class="btn secondary" disabled>Export JSON ↓</button>
+        </div>
+        <div class="surface" id="records"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <strong>RelayLens</strong><span>Public examples · No supplier affiliation</span
+        ><a href="https://github.com/rainy321/relaylens-lab" target="_blank" rel="noreferrer"
+          >Source code ↗</a
+        ><a href="./agent-manifest.json">Manifest</a>
+      </div>
+    </footer>
+    <dialog id="request">
+      <form method="dialog">
+        <h2>Approved request</h2>
+        <p>PO-048 · Northline Optical · Demonstration only</p>
+        <dl>
+          <dt>Receiver</dt>
+          <dd>RCV-2048</dd>
+          <dt>Item</dt>
+          <dd>8 emission filters</dd>
+          <dt>Center wavelength</dt>
+          <dd>525 ± 3 nm</dd>
+          <dt>Bandwidth (FWHM)</dt>
+          <dd>32–38 nm</dd>
+          <dt>Mount diameter</dt>
+          <dd>25 mm</dd>
+          <dt>Peak transmission</dt>
+          <dd>At least 90%</dd>
+          <dt>Maximum including freight</dt>
+          <dd>$680.00 USD</dd>
+          <dt>Delivery</dt>
+          <dd>Within 7 days</dd>
+        </dl>
+        <p class="fine">
+          Quotes and lab requirements are fictional. Matching means the supplied fields pass this sample
+          mandate. It does not authenticate a supplier.
+        </p>
+        <div class="buttons end"><button class="btn primary">Close</button></div>
+      </form>
+    </dialog>
+    <dialog id="editor">
+      <form id="revise">
+        <h2>Edit the offer</h2>
+        <p>Simulate a revision. The purchase request stays fixed.</p>
+        <div class="fields">
+          <label
+            >Receiver ID<select name="payee">
+              <option>RCV-2048</option>
+              <option>RCV-2084</option>
+              <option>RCV-4701</option>
+            </select></label
+          >
+          <label>Quantity<input name="count" type="number" min="1" max="24" required /></label>
+          <label
+            >Unit price ($)<input name="unit" type="number" min="1" max="1000" step=".01" required
+          /></label>
+          <label
+            >Freight ($)<input name="freight" type="number" min="0" max="400" step=".01" required
+          /></label>
+          <label>Center (nm)<input name="center" type="number" min="510" max="545" required /></label>
+          <label>Bandwidth (nm)<input name="width" type="number" min="22" max="48" required /></label>
+          <label>Diameter (mm)<input name="diameter" type="number" min="20" max="30" required /></label>
+          <label>Peak (%)<input name="transmission" type="number" min="60" max="100" required /></label>
+          <label>Lead time (days)<input name="days" type="number" min="1" max="28" required /></label>
+          <button type="button" class="btn secondary" id="correct">Use approved values</button>
+        </div>
+        <p id="editerror" role="alert"></p>
+        <div class="buttons end">
+          <button type="button" class="btn secondary" id="cancel-edit">Cancel</button
+          ><button class="btn primary" type="submit">Recheck quote</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="approval">
+      <form method="dialog">
+        <h2 id="confirm-title">Record this decision?</h2>
+        <p id="confirm-body"></p>
+        <dl id="confirm-facts"></dl>
+        <p class="fine">
+          This adds one read-only entry to the local log until reload. It cannot create an order, send a
+          message or move money.
+        </p>
+        <div class="buttons end">
+          <button class="btn secondary" value="cancel" autofocus>Cancel</button
+          ><button id="approve" class="btn primary" value="approved">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+    <div role="status" id="notice" hidden></div>
+  </body>
+</html>
